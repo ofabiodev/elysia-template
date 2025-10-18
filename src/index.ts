@@ -4,6 +4,7 @@ import { z } from "zod";
 import { betterAuthPlugin, OpenAPI } from "@/http/plugins/better-auth";
 import { routerPlugin } from "@/http/plugins/router";
 import { join } from "path";
+import { cors } from "@elysiajs/cors";
 
 const app = new Elysia()
   .use(
@@ -15,6 +16,14 @@ const app = new Elysia()
         components: await OpenAPI.components,
         paths: await OpenAPI.getPaths(),
       },
+    })
+  )
+  .use(
+    cors({
+      origin: "http://localhost:3000",
+      methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+      credentials: true,
+      allowedHeaders: ["Content-Type", "Authorization"],
     })
   )
   .use(betterAuthPlugin)

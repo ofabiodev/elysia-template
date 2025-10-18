@@ -6,6 +6,7 @@ import { env } from "@/env";
 
 export const auth = betterAuth({
   basePath: "/auth",
+  trustedOrigins: ["http://localhost:3000"],
   plugins: [
     openAPI(),
     oneTap(),

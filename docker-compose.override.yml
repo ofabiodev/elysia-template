@@ -1,0 +1,23 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER:-user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-pass}
+      POSTGRES_DB: ${DB_NAME:-authdb}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  api:
+    depends_on:
+      - db
+    command: >
+      /bin/sh -c "
+      bun run generate &&
+      bun run migrate &&
+      bun run start
+      "
+
+volumes:
+  db_data:
